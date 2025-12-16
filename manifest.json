@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Amazon Relay 2.0",
+  "version": "2.0.0",
+  "description": "Auto-scan and auto-book Amazon Relay loads with millisecond precision.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://relay.amazon.com/*",
+    "https://relay.amazon.co.uk/*"
+  ],
+  "action": {
+    "default_popup": "activation.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://relay.amazon.com/*", "https://relay.amazon.co.uk/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["sounds/alert.mp3"],
+      "matches": ["https://relay.amazon.com/*", "https://relay.amazon.co.uk/*"]
+    }
+  ]
+}

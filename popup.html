@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Relay Pro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- License Activation Screen -->
+    <div id="licenseScreen" style="display: none;">
+      <header>
+        <div class="logo">AMAZON RELAY <span class="badge">PRO</span></div>
+      </header>
+      
+      <div style="padding: 30px 20px; text-align: center;">
+        <div style="font-size: 48px; margin-bottom: 20px;">🔐</div>
+        <h2 style="color: #fff; margin-bottom: 10px;">License Required</h2>
+        <p style="color: #999; font-size: 13px; margin-bottom: 25px;">Enter your license key to activate the extension</p>
+        
+        <div class="input-group full-width">
+          <label>License Key</label>
+          <div class="input-wrapper">
+            <input type="text" id="licenseKeyInput" placeholder="XXXX-XXXX-XXXX-XXXX" style="text-align: center; text-transform: uppercase;">
+          </div>
+        </div>
+        
+        <button id="activateBtn" class="start-btn" style="margin-top: 20px;">
+          ACTIVATE LICENSE
+        </button>
+        
+        <div id="licenseError" style="color: #ff4444; font-size: 12px; margin-top: 15px; display: none;"></div>
+        
+        <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+          <p style="color: #666; font-size: 11px; margin-bottom: 8px;">License Types:</p>
+          <div style="display: flex; gap: 10px; justify-content: center;">
+            <div style="background: rgba(255,153,0,0.1); padding: 8px 12px; border-radius: 6px; font-size: 10px; color: #FF9900;">
+              ⏱️ TRIAL: 5 Minutes
+            </div>
+            <div style="background: rgba(0,200,100,0.1); padding: 8px 12px; border-radius: 6px; font-size: 10px; color: #00C864;">
+              ♾️ LIFETIME: Unlimited
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Control Panel (shown after activation) -->
+    <div id="mainScreen" style="display: none;">
+      <!-- License Info Bar -->
+      <div style="background: linear-gradient(135deg, #00C864 0%, #007E40 100%); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 16px;">✅</span>
+          <span id="licenseStatus" style="color: white; font-size: 12px; font-weight: 600;">Licensed</span>
+        </div>
+        <button id="deactivateBtn" style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 4px 10px; border-radius: 4px; font-size: 10px; cursor: pointer; font-weight: 600;">
+          DEACTIVATE
+        </button>
+      </div>
+
+      <!-- Header -->
+      <header>
+        <div class="logo">AMAZON RELAY <span class="badge">PRO</span></div>
+        <div class="settings-icon">⚙️</div>
+      </header>
+
+      <!-- Refresh & Randomizer -->
+      <div class="grid-row">
+        <div class="input-group">
+          <label>Refresh <span class="info-icon">ℹ︎</span></label>
+          <div class="input-wrapper">
+            <input type="number" id="refreshMs" value="500" min="100" max="5000">
+            <span class="unit">MS</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Randomizer <span class="info-icon">ℹ︎</span></label>
+          <div class="input-wrapper">
+            <input type="number" id="randomizerMs" value="200" min="0" max="5000">
+            <span class="unit">MS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Min Payout & Min Rate -->
+      <div class="grid-row">
+        <div class="input-group">
+          <label>Min. Payout <span class="info-icon">ℹ︎</span></label>
+          <div class="input-wrapper">
+            <input type="number" id="minPayout" value="500" min="0" max="10000">
+            <span class="unit">CAD</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Min. Rate <span class="info-icon">ℹ︎</span></label>
+          <div class="input-wrapper">
+            <input type="number" id="minRate" step="0.1" value="2.4" min="0" max="20">
+            <span class="unit">Price/mi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Max Stops -->
+      <div class="input-group full-width">
+        <label>Max. Stops <span class="info-icon">ℹ︎</span></label>
+        <div class="input-wrapper">
+          <input type="number" id="maxStops" value="4" min="1" max="20">
+          <span class="unit">Times</span>
+        </div>
+      </div>
+
+      <!-- Exclude -->
+      <div class="input-group full-width">
+        <label>Exclude <span class="info-icon">ℹ︎</span></label>
+        <div class="input-wrapper tag-container">
+          <input type="text" id="excludeInput" placeholder="Zip, City, State (Enter to add)">
+        </div>
+        <div id="excludeTags" class="tags-display"></div>
+      </div>
+
+      <!-- Range (Min/Max) -->
+      <div class="grid-row">
+        <div class="input-group">
+          <label>Range <span class="info-icon">ℹ︎</span></label>
+          <div class="input-wrapper">
+            <input type="number" id="rangeMin" value="30" min="0" max="1440">
+            <span class="unit">Minutes</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>&nbsp;</label>
+          <div class="input-wrapper">
+            <input type="number" id="rangeMax" value="120" min="0" max="1440">
+            <span class="unit">Minutes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auto Book & How Many -->
+      <div class="grid-row align-center">
+        <div class="input-group">
+          <label>Auto Book</label>
+          <label class="switch">
+            <input type="checkbox" id="autoBook">
+            <span class="slider round"></span>
+          </label>
+        </div>
+        <div class="input-group">
+          <label>How many? <span class="info-icon">ℹ︎</span></label>
+          <input type="number" id="bookLimit" value="4" min="1" max="20" class="simple-input">
+        </div>
+      </div>
+
+      <!-- Status Bar -->
+      <div class="status-bar">
+        Booked: <span id="bookedCount">0</span> of <span id="bookedLimitDisplay">4</span>
+      </div>
+
+      <!-- Start Button -->
+      <button id="startBtn" class="start-btn">START</button>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Relay Pro - Activation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  width: 400px;
+  min-height: 600px;
+  max-height: 700px;
+  overflow-y: auto;
+    }
+    
+    .activation-container {
+      background: #2a2f45;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  padding: 0;
+  width: 100%;
+  min-height: 600px;
+  max-height: 700px;}
+    
+    .activation-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+    
+    .logo-icon {
+      font-size: 40px;
+    }
+    
+    .activation-logo {
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    
+    .activation-subtitle {
+      font-size: 15px;
+      color: #a0a4b8;
+      margin-top: 8px;
+      font-weight: 400;
+    }
+    
+    .license-input-group {
+      margin-bottom: 25px;
+    }
+    
+    .license-input-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #e8eaf0;
+      font-size: 14px;
+    }
+    
+    .license-input-group input {
+      width: 100%;
+      padding: 14px 16px;
+      background: #1a1f36;
+      border: 2px solid #3d4357;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'Courier New', monospace;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      color: #ffffff;
+    }
+    
+    .license-input-group input::placeholder {
+      color: #6b7280;
+      opacity: 0.7;
+    }
+    
+    .license-input-group input:focus {
+      outline: none;
+      border-color: #FF9900;
+      background: #232840;
+      box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.1);
+    }
+    
+    .activate-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #FF9900 0%, #FF6600 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      box-shadow: 0 4px 15px rgba(255, 153, 0, 0.3);
+    }
+    
+    .activate-btn:hover {
+      background: linear-gradient(135deg, #FFB133 0%, #FF7700 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 153, 0, 0.4);
+    }
+    
+    .activate-btn:active {
+      transform: translateY(0);
+    }
+    
+    .activate-btn:disabled {
+      background: #4a5066;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    
+    .error-message {
+      background: rgba(220, 38, 38, 0.15);
+      color: #fca5a5;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 20px;
+      display: none;
+      font-size: 13px;
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      line-height: 1.5;
+    }
+    
+    .success-message {
+      background: rgba(34, 197, 94, 0.15);
+      color: #86efac;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 20px;
+      display: none;
+      font-size: 13px;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      line-height: 1.5;
+    }
+    
+    .license-info {
+      background: #1a1f36;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 25px;
+      border: 1px solid #3d4357;
+    }
+    
+    .license-info-title {
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 15px;
+      font-size: 15px;
+    }
+    
+    .license-detail {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    
+    .license-detail:last-child {
+      margin-bottom: 0;
+    }
+    
+    .license-detail-label {
+      color: #a0a4b8;
+    }
+    
+    .license-detail-value {
+      color: #ffffff;
+      font-weight: 600;
+    }
+    
+    .demo-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    
+    .lifetime-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    
+    .time-remaining {
+      font-size: 22px;
+      font-weight: 700;
+      color: #FF9900;
+      text-align: center;
+      margin: 20px 0;
+      padding: 15px;
+      background: rgba(255, 153, 0, 0.1);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 153, 0, 0.2);
+    }
+    
+    .continue-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #0066FF 0%, #0044CC 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-top: 20px;
+      box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+    }
+    
+    .continue-btn:hover {
+      background: linear-gradient(135deg, #0077FF 0%, #0055DD 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 102, 255, 0.4);
+    }
+    
+    .deactivate-btn {
+      width: 100%;
+      padding: 12px;
+      background: transparent;
+      color: #ef4444;
+      border: 2px solid #ef4444;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .deactivate-btn:hover {
+      background: #ef4444;
+      color: white;
+    }
+    
+    .activation-screen {
+      display: block;
+    }
+    
+    .main-screen {
+      display: none;
+    }
+    
+    .help-text {
+      text-align: center;
+      font-size: 13px;
+      color: #6b7280;
+      margin-top: 25px;
+      line-height: 1.6;
+    }
+    
+    .help-text a {
+      color: #FF9900;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    
+    .help-text a:hover {
+      color: #FFB133;
+      text-decoration: underline;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+      .activation-container {
+        padding: 30px 25px;
+      }
+      
+      .activation-logo {
+        font-size: 22px;
+      }
+      
+      .logo-icon {
+        font-size: 35px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="activation-container">
+    <!-- Activation Screen -->
+    <div id="activationScreen" class="activation-screen">
+      <div class="activation-header">
+        <div class="logo-container">
+          <div class="logo-icon">🚚</div>
+          <div class="activation-logo">Amazon Relay Pro</div>
+        </div>
+        <div class="activation-subtitle">Enter your license key to activate</div>
+      </div>
+      
+      <div class="license-input-group">
+        <label for="licenseKey">License Key</label>
+        <input 
+          type="text" 
+          id="licenseKey" 
+          placeholder="DEMO-XXXXXXXXXX-XXXX or LIFE-XXXXXXXXXX-XXXX"
+          maxlength="50"
+        >
+      </div>
+      
+      <button id="activateBtn" class="activate-btn">Activate License</button>
+      
+      <div id="errorMessage" class="error-message"></div>
+      <div id="successMessage" class="success-message"></div>
+      
+      <div class="help-text">
+        Need a license? <a href="#" id="contactLink">Contact Support</a>
+      </div>
+    </div>
+    
+    <!-- Active License Screen -->
+    <div id="mainScreen" class="main-screen">
+      <div class="activation-header">
+        <div class="logo-container">
+          <div class="logo-icon">🚚</div>
+          <div class="activation-logo">Amazon Relay Pro</div>
+        </div>
+      </div>
+      
+      <div class="license-info">
+        <div class="license-info-title">License Information</div>
+        
+        <div class="license-detail">
+          <span class="license-detail-label">Status:</span>
+          <span class="license-detail-value" id="licenseStatus">Active</span>
+        </div>
+        
+        <div class="license-detail">
+          <span class="license-detail-label">Type:</span>
+          <span class="license-detail-value" id="licenseType"></span>
+        </div>
+        
+        <div class="license-detail" id="timeRemainingRow" style="display: none;">
+          <span class="license-detail-label">Time Remaining:</span>
+          <span class="license-detail-value" id="timeRemainingValue"></span>
+        </div>
+      </div>
+      
+      <div id="demoTimer" class="time-remaining" style="display: none;"></div>
+      
+      <button id="continueBtn" class="continue-btn">Continue to Extension</button>
+      <button id="deactivateBtn" class="deactivate-btn">Deactivate License</button>
+    </div>
+  </div>
+  
+  <script src="activation.js"></script>
+  <script src="activation-ui.js"></script>
+</body>
+</html>
